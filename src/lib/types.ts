@@ -105,7 +105,11 @@ export type BasketRow = {
   lines: { productId: string; name: string; qty: number; unit: number; sum: number }[];
 };
 
+export type SplitLine = { productId: string; name: string; qty: number; unit: number; sum: number; chainName: string; branchName: string };
+export type SplitBasket = { total: number; lines: SplitLine[]; stores: number; saving: number };
+
 export type BasketResult = {
+  split: SplitBasket | null; // "rruga më e lirë": çdo produkt aty ku është më lirë (vetëm nëse kursen ≥ €0.01 dhe përfshin ≥2 markete)
   complete: BasketRow[]; // të renditura nga më i lirë
   incomplete: BasketRow[]; // të renditura nga më pak produkte që mungojnë
   cheapest: BasketRow | null;

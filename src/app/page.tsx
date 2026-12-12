@@ -4,6 +4,7 @@ import { activePromotions, calcBasket, searchProducts } from "@/lib/compare";
 import { cityBySlug } from "@/lib/cities";
 import { eur } from "@/lib/format";
 import { ProductCard } from "@/components/ProductCard";
+import { ChainLogo } from "@/components/ChainLogo";
 import { SearchBar } from "@/components/SearchBar";
 import { Empty, SectionHead } from "@/components/Misc";
 import { CATEGORIES } from "@/lib/demo-data";
@@ -90,7 +91,7 @@ export default async function Home() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {chainsHere.map(({ c, n }) => (
                 <Link key={c.id} href={`/marketet/${c.slug}`} className="card p-4 text-center transition hover:-translate-y-0.5 hover:shadow-lift">
-                  <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-2xl text-lg font-extrabold text-white" style={{ background: c.color }}>{c.name[0]}</div>
+                  <div className="mx-auto mb-2 w-fit"><ChainLogo chain={c} size={48} /></div>
                   <p className="text-sm font-semibold">{c.name}</p>
                   <p className="text-xs text-slate-500">{n} {n === 1 ? "degë" : "degë"}</p>
                 </Link>

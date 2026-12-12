@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Logo } from "./Logo";
 import { CitySelector } from "./CitySelector";
 import { MobileNav } from "./MobileNav";
+import { ThemeToggle } from "./ThemeToggle";
 import { getSelectedCity } from "@/lib/data";
 import { supabaseConfigured } from "@/lib/supabase/env";
 import { createClient } from "@/lib/supabase/server";
@@ -33,6 +34,7 @@ export async function Header() {
         </nav>
         <div className="ml-auto flex items-center gap-2">
           <CitySelector current={city} supabase={supabaseConfigured} />
+          <ThemeToggle />
           <div className="hidden items-center gap-2 sm:flex">
             {email ? (
               <Link href="/profili" className="btn-ghost">Profili</Link>

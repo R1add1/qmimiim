@@ -7,6 +7,7 @@ import { cityBySlug } from "@/lib/cities";
 import { CATEGORIES } from "@/lib/demo-data";
 import { dateSq, daysLeft, eur } from "@/lib/format";
 import { AddToListButton } from "@/components/ProductActions";
+import { ChainLogo } from "@/components/ChainLogo";
 import { Empty, FreshnessBadge } from "@/components/Misc";
 
 export const dynamic = "force-dynamic";
@@ -41,7 +42,7 @@ export default async function ChainPage({ params, searchParams }: { params: Prom
   return (
     <div className="space-y-10">
       <header className="card flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
-        <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl text-4xl font-extrabold text-white" style={{ background: chain.color }}>{chain.name[0]}</div>
+        <ChainLogo chain={chain} size={80} />
         <div>
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{chain.name}</h1>
           <p className="mt-1 max-w-2xl text-slate-600">{chain.description}</p>

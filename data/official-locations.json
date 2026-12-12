@@ -1,0 +1,260 @@
+{
+ "note": "Të dhëna nga faqet zyrtare të marketeve (shih sources). Pa koordinata. Viva Fresh dhe Meridian Express nuk i publikojnë dyqanet një nga një në faqet e tyre; shih counts.",
+ "fetchedAt": "2026-12-12",
+ "chains": [
+  {
+   "slug": "interex",
+   "name": "Interex",
+   "source": "https://interex-rks.com/lokacioni/",
+   "officialCount": null,
+   "branches": [
+    {
+     "city": "prishtine",
+     "address": "Rr. Fehmi Lladrovci",
+     "phone": null
+    },
+    {
+     "city": "prishtine",
+     "address": "Rr. Shpëtim Robaj",
+     "phone": "+38348160754"
+    },
+    {
+     "city": "prishtine",
+     "address": "Rr. Ilaz Kodra (Santea)",
+     "phone": null
+    },
+    {
+     "city": "prishtine",
+     "address": "Rr. Bajram Kelmendi",
+     "phone": "+38348160247"
+    },
+    {
+     "city": "prishtine",
+     "address": "Rr. Perandori Diklecian",
+     "phone": "+38348160202"
+    },
+    {
+     "city": "prishtine",
+     "address": "Rr. Bajram Kelmendi (2)",
+     "phone": "+38348160418"
+    },
+    {
+     "city": "vushtrri",
+     "address": "Rr. Dëshmorët e Kombit",
+     "phone": "+38348160719"
+    },
+    {
+     "city": "vushtrri",
+     "address": "Rr. Arsim Muzaqi",
+     "phone": "+38348160301"
+    },
+    {
+     "city": "vushtrri",
+     "address": "Rr. Adem Jashari",
+     "phone": "+38348160305"
+    },
+    {
+     "city": "vushtrri",
+     "address": "Rr. Gjergj Katrioti Skenderbeu",
+     "phone": "+38348160309"
+    },
+    {
+     "city": "peje",
+     "address": "Zona industriale Beteja e Koshares",
+     "phone": "+38348160405"
+    },
+    {
+     "city": "decan",
+     "address": "Rr. Luan Haradinaj",
+     "phone": "+38348160731"
+    },
+    {
+     "city": "gjakove",
+     "address": "Rr. Marin Barleti",
+     "phone": "+38348160401"
+    },
+    {
+     "city": "prizren",
+     "address": "Rr. William Walker",
+     "phone": "+38348160504"
+    },
+    {
+     "city": "prizren",
+     "address": "Korishë",
+     "phone": "+38348160500"
+    },
+    {
+     "city": "suhareke",
+     "address": "Rr. Skender Beut nr. 45",
+     "phone": "+38348160158"
+    },
+    {
+     "city": "mitrovice",
+     "address": "Rr. Agim Ramadani",
+     "phone": "+38348160311"
+    },
+    {
+     "city": "mitrovice",
+     "address": "Rr. Adriatiku, Zhabar",
+     "phone": "+38348160322"
+    },
+    {
+     "city": "skenderaj",
+     "address": "Rr. Sheshi Adem Jashari",
+     "phone": "+38348160326"
+    },
+    {
+     "city": "gjilan",
+     "address": "Qendra tregtare Kalabria, Lidhja e Prizrenit",
+     "phone": "+38348160601"
+    },
+    {
+     "city": "gjilan",
+     "address": "Rr. Zijah Shemsiu nr. 139",
+     "phone": "+38348160617"
+    },
+    {
+     "city": "gjilan",
+     "address": "Rr. Bujanovcit",
+     "phone": "+38348160032"
+    },
+    {
+     "city": "lipjan",
+     "address": "Varosh, zona urbanistike",
+     "phone": "+38348160700"
+    },
+    {
+     "city": "ferizaj",
+     "address": "Qendra Village",
+     "phone": null
+    },
+    {
+     "city": "viti",
+     "address": "Rr. Pereshevës",
+     "phone": "+38348160600"
+    },
+    {
+     "city": "fushe-kosove",
+     "address": "Rr. Elez Berisha",
+     "phone": "+38348160215"
+    },
+    {
+     "city": "podujeve",
+     "address": "Rr. Zahir Pajaziti",
+     "phone": "+38348160041"
+    },
+    {
+     "city": "kacanik",
+     "address": "Rr. Dardania",
+     "phone": "+38348160744"
+    },
+    {
+     "city": "ferizaj",
+     "address": "Rr. Vëllezërit Gërvalla",
+     "phone": "+38348160769"
+    },
+    {
+     "city": "fushe-kosove",
+     "address": "Rr. Dardania",
+     "phone": "+38348160778"
+    },
+    {
+     "city": "fushe-kosove",
+     "address": "Central Park, Rr. Ali Hadri",
+     "phone": null
+    },
+    {
+     "city": "istog",
+     "address": "Rr. Dëshmorët Dërvishaj",
+     "phone": "+38348160054"
+    },
+    {
+     "city": "gracanice",
+     "address": "Llapllasellë",
+     "phone": "+38348160017"
+    },
+    {
+     "city": "prishtine",
+     "address": "Prishtina Mall, Magjistralja Prishtinë–Ferizaj",
+     "phone": null
+    }
+   ]
+  },
+  {
+   "slug": "spar",
+   "name": "SPAR",
+   "source": "https://spar-kosova.com/pikat-e-shitjes/",
+   "officialCount": 10,
+   "branches": [
+    {
+     "city": "prishtine",
+     "address": "Rruga Nazim Gafurri (Taslixhe)",
+     "phone": null,
+     "note": "Hapur 10.06.2019"
+    },
+    {
+     "city": "prishtine",
+     "address": "Rruga C",
+     "phone": null,
+     "note": "Hapur 10.06.2019"
+    },
+    {
+     "city": "prishtine",
+     "address": "Qendra Tregtare Swiss Mall (Prishtinë – Çagllavicë)",
+     "phone": null,
+     "note": "Hapur 10.07.2019"
+    },
+    {
+     "city": "ferizaj",
+     "address": "Rruga Gjon Serreqi",
+     "phone": null,
+     "note": "Hapur 10.07.2020"
+    },
+    {
+     "city": "prishtine",
+     "address": "Arbëri (afër Ambasadës Amerikane)",
+     "phone": null,
+     "note": "Hapur 01.03.2022"
+    },
+    {
+     "city": "prishtine",
+     "address": "Rruga B",
+     "phone": null,
+     "note": "Hapur 02.04.2022"
+    },
+    {
+     "city": "prishtine",
+     "address": "Muharrem Fejza",
+     "phone": null,
+     "note": "Hapur 18.04.2023"
+    },
+    {
+     "city": "prishtine",
+     "address": "Lagjja e Muhaxherëve",
+     "phone": null,
+     "note": null
+    },
+    {
+     "city": "fushe-kosove",
+     "address": "Rr. Dardania",
+     "phone": null,
+     "note": "Hapur 12.07 (marketi i 10-të)"
+    }
+   ]
+  },
+  {
+   "slug": "viva-fresh-store",
+   "name": "Viva Fresh Store",
+   "source": "https://vivafresh-rks.com/en/about-us/points-of-sale/",
+   "officialCount": "mbi 110 dyqane në 32 qytete",
+   "branches": []
+  },
+  {
+   "slug": "meridian-express",
+   "name": "Meridian Express",
+   "source": "https://meridianexpress.com/",
+   "officialCount": "38 dyqane në 8 qytete (Prishtinë, Fushë Kosovë, Mitrovicë, Pejë, Prizren, Ferizaj, Gjilan, Gjakovë)",
+   "branches": []
+  }
+ ]
+}

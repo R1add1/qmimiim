@@ -34,3 +34,13 @@ test("shporta e zbrazët nuk jep rezultate", () => {
   const res = calcBasket(ds, [], "prishtine");
   assert.equal(res.cheapest, null);
 });
+
+test("rruga më e lirë nuk është kurrë më e shtrenjtë se shporta më e lirë me një degë", () => {
+  const items = ["p-001", "p-002", "p-003", "p-004", "p-005", "p-006"].map((productId) => ({ productId, qty: 1 }));
+  const res = calcBasket(ds, items, "prishtine");
+  if (res.split && res.cheapest) {
+    assert.ok(res.split.total < res.cheapest.total);
+    assert.ok(res.split.stores >= 2);
+    assert.ok(Math.abs(res.cheapest.total - res.split.total - res.split.saving) < 0.011);
+  }
+});

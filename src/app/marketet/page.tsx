@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getDataset, getSelectedCity } from "@/lib/data";
+import { ChainLogo } from "@/components/ChainLogo";
 import { cityBySlug } from "@/lib/cities";
 
 export const metadata: Metadata = { title: "Marketet" };
@@ -19,7 +20,7 @@ export default async function MarketsPage() {
       <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {rows.map(({ c, total, here, cities }) => (
           <Link key={c.id} href={`/marketet/${c.slug}`} className="card group flex gap-4 p-5 transition hover:-translate-y-0.5 hover:shadow-lift">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl text-2xl font-extrabold text-white" style={{ background: c.color }}>{c.name[0]}</div>
+            <ChainLogo chain={c} size={56} />
             <div className="min-w-0">
               <h2 className="font-bold group-hover:text-brand-700">{c.name}</h2>
               <p className="line-clamp-2 text-sm text-slate-600">{c.description}</p>

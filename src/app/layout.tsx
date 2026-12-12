@@ -18,7 +18,8 @@ export const viewport: Viewport = { themeColor: "#16a34a", width: "device-width"
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const ds = await getDataset();
   return (
-    <html lang="sq">
+    <html lang="sq" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("qi_theme");if(t==="dark"||(!t&&matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.classList.add("dark")}catch(e){}` }} /></head>
       <body className="min-h-screen font-sans">
         <DemoBanner isDemo={ds.isDemo} />
         <Header />

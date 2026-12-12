@@ -17,6 +17,15 @@ export function ListManager({ catalog, cityName }: { catalog: Cat[]; cityName: s
   const [loading, setLoading] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const [note, setNote] = useState<string | null>(null);
+  const [shared, setShared] = useState<{ n: string; i: [string, number][] } | null>(null);
+  useEffect(() => {
+    const s = new URLSearchParams(window.location.search).get("share");
+    if (!s) return;
+    try {
+      const d = JSON.parse(decodeURIComponent(escape(atob(s)))) as { n: string; i: [string, number][] };
+      if (typeof d.n === "string" && Array.isArray(d.i) && d.i.length <= 100) setShared({ n: d.n.slice(0, 60), i: d.i.filter((x) => typeof x[0] === "string" && Number.isInteger(x[1]) && x[1] >= 1 && x[1] <= 99) });
+    } catch { /* link i dëmtuar */ }
+  }, []);
   const byId = useMemo(() => new Map(catalog.map((c) => [c.id, c])), [catalog]);
 
   const active = state?.lists.find((l) => l.id === state.activeId);
@@ -68,8 +77,27 @@ export function ListManager({ catalog, cityName }: { catalog: Cat[]; cityName: s
     setNote(`✓ U ngarkuan ${lists.length} lista.`);
   }
 
+  function shareUrl() {
+    const data = btoa(unescape(encodeURIComponent(JSON.stringify({ n: active!.name, i: active!.items.map((i) => [i.productId, i.qty]) }))));
+    return `${window.location.origin}/lista?share=${encodeURIComponent(data)}`;
+  }
+  function shareWhatsApp() {
+    const lines = active!.items.map((i) => `• ${i.qty}× ${byId.get(i.productId)?.name ?? "Produkt"}`).join("\n");
+    window.open(`https://wa.me/?text=${encodeURIComponent(`${active!.name} (QmimiIm)\n${lines}\n\n${shareUrl()}`)}`, "_blank", "noopener");
+  }
+  async function copyLink() {
+    try { await navigator.clipboard.writeText(shareUrl()); setNote("✓ Linku u kopjua."); } catch { setNote(shareUrl()); }
+  }
+
   const total = active.items.reduce((a, i) => a + i.qty, 0);
   return (
+    <>
+    {shared && (
+      <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-brand-200 bg-brand-50 p-4 text-sm text-slate-900">
+        <span>Dikush ndau me ty listën <b>{shared.n}</b> ({shared.i.length} produkte).</span>
+        <button className="btn-primary" onClick={() => { update((s) => { const id = uid(); s.lists.push({ id, name: shared.n, items: shared.i.filter(([pid]) => byId.has(pid)).map(([productId, qty]) => ({ productId, qty })) }); s.activeId = id; }); setShared(null); history.replaceState(null, "", "/lista"); }}>Shtoje te listat e mia</button>
+      </div>
+    )}
     <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
       <section className="space-y-4">
         <div className="flex flex-wrap items-center gap-2">
@@ -122,7 +150,10 @@ export function ListManager({ catalog, cityName }: { catalog: Cat[]; cityName: s
           <p className="text-xs text-slate-500">{active.items.length} produkte · {total} copë</p>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="no-print flex flex-wrap gap-2">
+          <button onClick={() => window.print()} className="btn-ghost">🖨 Printo</button>
+          <button onClick={shareWhatsApp} className="btn-ghost">💬 WhatsApp</button>
+          <button onClick={copyLink} className="btn-ghost">🔗 Kopjo linkun</button>
           <button onClick={push} className="btn-ghost">☁ Ruaj në llogari</button>
           <button onClick={pull} className="btn-ghost">⬇ Ngarko nga llogaria</button>
         </div>
@@ -141,6 +172,7 @@ export function ListManager({ catalog, cityName }: { catalog: Cat[]; cityName: s
           : res ? <Result res={res} nationwide={nationwide} /> : null}
       </section>
     </div>
+    </>
   );
 }
 
@@ -159,6 +191,17 @@ function Result({ res, nationwide }: { res: BasketResult; nationwide: boolean })
           {res.savingVsSecond != null && <p className="mt-1 text-sm text-slate-700">{eur(res.savingVsSecond)} më lirë se e dyta{res.savingVsMostExpensive != null && <> · deri në <b>{eur(res.savingVsMostExpensive)}</b> kursim kundrejt më të shtrenjtës</>}</p>}
         </div>
       ) : <p className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900">Asnjë degë nuk i ka të gjitha produktet. Shiko më poshtë shportat e paplota.</p>}
+
+      {res.split && (
+        <div className="card border-sky-300 bg-sky-50/60 p-4 text-slate-900">
+          <span className="chip bg-sky-600 text-white">🛣️ Rruga më e lirë</span>
+          <p className="mt-2 text-sm">Nëse blen çdo produkt aty ku është më lirë ({res.split.stores} degë): <b className="text-xl">{eur(res.split.total)}</b> · kursen edhe <b>{eur(res.split.saving)}</b> kundrejt shportës më të lirë me një market.</p>
+          <ul className="mt-2 space-y-0.5 text-xs text-slate-600">
+            {res.split.lines.map((l) => <li key={l.productId} className="flex justify-between gap-2"><span className="truncate">{l.qty}× {l.name} <span className="text-slate-400">→ {l.chainName}</span></span><span>{eur(l.sum)}</span></li>)}
+          </ul>
+          <p className="mt-2 text-xs text-slate-500">Ia vlen vetëm nëse kursimi justifikon udhëtimin në disa markete.</p>
+        </div>
+      )}
 
       {res.complete.length > 0 && (
         <div className="card overflow-hidden">

@@ -33,6 +33,14 @@ npm test             # teste: shporta, qyteti, importi
 
 Seed-i rigjenerohet me `npm run seed:gen`. **Të dhënat e seed-it janë DEMO; fshiji para se të futësh çmime reale** (`delete from product_prices where source='demo'` etj.).
 
+## Veçoritë e reja (UI/UX)
+
+- Kërkim me sugjerime (autocomplete) dhe skanim barkodi me kamerë (kur e mbështet shfletuesi).
+- Modaliteti i errët (butoni në header), skeleton gjatë ngarkimit, PWA (manifest, pa service worker).
+- "Më afër meje" te harta, "Rruga më e lirë" (çdo produkt aty ku është më lirë), shtyp / WhatsApp / ndaj linkun e listës.
+- Shigjeta ↓ kur çmimi ka rënë, çmimi mesatar dhe krahasimi sipas degës te faqja e produktit.
+- Pikat zyrtare nga faqet e marketeve: `data/official-locations.json` (Interex 34, SPAR 9 nga 10; Viva Fresh dhe Meridian nuk publikojnë listë për çdo dyqan; ETC dhe Albi nuk janë kontrolluar ende). Për koordinata reale: `npm run osm:fetch`.
+
 ## Struktura
 
 ```

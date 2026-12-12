@@ -30,3 +30,38 @@ body { background: #fff; color: #0f172a; -webkit-font-smoothing: antialiased; }
 @keyframes pulse-soft { 50% { opacity: .5; } }
 .skeleton { animation: pulse-soft 1.4s ease-in-out infinite; background: #f1f5f9; border-radius: 1rem; }
 @media (prefers-reduced-motion: reduce) { .animate-fade-up, .skeleton { animation: none; } html { scroll-behavior: auto; } }
+
+/* ---------- Pamja e errët ---------- */
+html.dark { color-scheme: dark; }
+html.dark body { background: #0b1220; color: #e2e8f0; }
+html.dark .bg-white, html.dark .bg-white\/85, html.dark .bg-white\/90 { background-color: #111a2e; }
+html.dark .bg-slate-50, html.dark .bg-slate-50\/50 { background-color: #0f172a; }
+html.dark .bg-slate-100 { background-color: #1e293b; }
+html.dark .text-slate-900, html.dark .text-slate-800 { color: #f1f5f9; }
+html.dark .text-slate-700, html.dark .text-slate-600 { color: #cbd5e1; }
+html.dark .text-slate-500 { color: #94a3b8; }
+html.dark .border-slate-100, html.dark .border-slate-200 { border-color: #1e293b; }
+html.dark .divide-slate-100 > :not(:last-child) { border-color: #1e293b; }
+html.dark .hover\:bg-slate-50:hover { background-color: #1e293b; }
+html.dark .bg-brand-50, html.dark .bg-brand-50\/50, html.dark .bg-brand-50\/60 { background-color: #052e16; }
+html.dark .from-brand-50 { --tw-gradient-from: #052e16; }
+html.dark .to-slate-50 { --tw-gradient-to: #0f172a; }
+html.dark .bg-amber-50 { background-color: #3b2a07; } html.dark .text-amber-900, html.dark .text-amber-800 { color: #fcd34d; }
+html.dark .bg-rose-50 { background-color: #3f0d18; }
+html.dark .skeleton { background: #1e293b; }
+html.dark .leaflet-container { background: #0f172a; }
+
+/* ---------- Printim (lista e blerjes) ---------- */
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+}
+html.dark .card, html.dark .btn-ghost, html.dark .input { background-color: #111a2e; }
+html.dark .card { border-color: #1e293b; }
+html.dark .btn-ghost { color: #e2e8f0; border-color: #334155; }
+html.dark .btn-ghost:hover { background-color: #1e293b; }
+html.dark .input { color: #e2e8f0; border-color: #334155; }
+html.dark ul[role=listbox] { background-color: #111a2e; color: #e2e8f0; }
+html.dark .bg-sky-50\/60 { background-color: #082f49; }
+html.dark .border-brand-200 { border-color: #14532d; }
+html.dark .bg-brand-100 { background-color: #14532d; } html.dark .text-brand-800, html.dark .text-brand-700 { color: #86efac; }

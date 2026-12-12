@@ -142,8 +142,27 @@ export function calcBasket(ds: Dataset, items: BasketItem[], city: string | null
   const complete = rows.filter((r) => r.complete).sort((a, b) => a.total - b.total);
   const incomplete = rows.filter((r) => !r.complete).sort((a, b) => a.missing.length - b.missing.length || a.total - b.total);
   const r2 = (n: number) => Math.round(n * 100) / 100;
+
+  // Rruga më e lirë: çdo produkt blihet aty ku është më lirë (mund të kërkojë disa markete).
+  let split: BasketResult["split"] = null;
+  if (complete.length > 0 && clean.length > 0) {
+    const lines: NonNullable<BasketResult["split"]>["lines"] = [];
+    let ok = true;
+    for (const it of clean) {
+      const product = ds.products.find((p) => p.id === it.productId);
+      const best = product && offersFor(ds, it.productId, { city }, now)[0];
+      if (!product || !best) { ok = false; break; }
+      lines.push({ productId: product.id, name: product.name, qty: it.qty, unit: best.price, sum: r2(best.price * it.qty), chainName: best.chain.name, branchName: best.branch.name });
+    }
+    if (ok) {
+      const total = r2(lines.reduce((a, l) => a + l.sum, 0));
+      const stores = new Set(lines.map((l) => l.branchName)).size;
+      const saving = r2(complete[0].total - total);
+      if (stores >= 2 && saving >= 0.01) split = { total, lines, stores, saving };
+    }
+  }
   return {
-    complete, incomplete,
+    split, complete, incomplete,
     cheapest: complete[0] ?? null,
     savingVsSecond: complete.length > 1 ? r2(complete[1].total - complete[0].total) : null,
     savingVsMostExpensive: complete.length > 1 ? r2(complete[complete.length - 1].total - complete[0].total) : null,

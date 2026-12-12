@@ -33,6 +33,7 @@ export function ProductCard({ view, nationwide = false }: { view: ProductView; n
             <div className="flex items-baseline gap-2">
               <span className="text-xl font-extrabold text-slate-900">{eur(best.price)}</span>
               {best.originalPrice && <span className="text-sm text-slate-400 line-through">{eur(best.originalPrice)}</span>}
+              {best.originalPrice && best.originalPrice > best.price && <span className="text-xs font-bold text-emerald-600" title="Çmimi ka rënë">↓</span>}
             </div>
             <p className="truncate text-xs text-slate-600">
               Më lirë në <span className="font-semibold" style={{ color: best.chain.color }}>{best.chain.name}</span>

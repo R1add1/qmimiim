@@ -36,6 +36,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
   const history = priceHistory(ds, p.id, city);
   const cheapest = allInCity.best;
   const priciest = allInCity.offers[allInCity.offers.length - 1];
+  const avg = allInCity.offers.length > 1 ? allInCity.offers.reduce((a, o) => a + o.price, 0) / allInCity.offers.length : null;
   const chainsHere = [...new Map(allInCity.offers.map((o) => [o.chain.slug, o.chain])).values()];
   const cityName = city ? cityBySlug(city)?.name : "Kosovë (kombëtare)";
   const qs = (extra: Record<string, string>) => {
@@ -63,6 +64,7 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
                   {cheapest.discountPct > 0 && <span className="chip bg-rose-600 text-white">-{cheapest.discountPct}%</span>}</p>
                 <p className="text-sm text-slate-600">te <b style={{ color: cheapest.chain.color }}>{cheapest.chain.name}</b> · {cheapest.branch.neighborhood ?? cheapest.branch.address}</p>
               </div>
+              {avg != null && <p className="rounded-xl bg-slate-50 px-3 py-2 text-sm text-slate-700">Çmimi mesatar: <b>{eur(avg)}</b></p>}
               {priciest && priciest.price > cheapest.price && <p className="rounded-xl bg-brand-50 px-3 py-2 text-sm text-brand-800">Kurseni deri në <b>{eur(priciest.price - cheapest.price)}</b> duke zgjedhur degën më të lirë.</p>}
             </div>
           ) : <p className="mt-5 rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Ky produkt nuk gjendet në {cityName}. <Link className="font-semibold text-brand-700" href={qs({ nacional: "1" })}>Shiko në nivel kombëtar</Link></p>}
@@ -95,7 +97,9 @@ export default async function ProductPage({ params, searchParams }: { params: Pr
                     <tr key={o.branch.id} className={`border-b border-slate-50 last:border-0 ${isBest ? "bg-brand-50/60" : ""}`}>
                       <td className="px-4 py-3"><Link href={`/marketet/${o.chain.slug}`} className="font-semibold hover:underline" style={{ color: o.chain.color }}>{o.chain.name}</Link>
                         <div className="text-xs text-slate-500">{o.branch.name}{nationwide ? ` · ${cityBySlug(o.branch.citySlug)?.name}` : ""}{o.branch.neighborhood ? ` · ${o.branch.neighborhood}` : ""}</div></td>
-                      <td className="px-4 py-3"><span className="text-base font-extrabold">{eur(o.price)}</span>{isBest && <span className="chip ml-2 bg-brand-600 text-white">Më i lirë</span>}</td>
+                      <td className="px-4 py-3"><span className="text-base font-extrabold">{eur(o.price)}</span>{isBest && <span className="chip ml-2 bg-brand-600 text-white">Më i lirë</span>}
+                        {o.originalPrice && o.originalPrice > o.price && <span className="ml-2 text-xs font-semibold text-emerald-600" title="Çmimi ka rënë">↓</span>}
+                        <div className="mt-1 h-1.5 w-32 rounded-full bg-slate-100"><div className="h-1.5 rounded-full" style={{ width: `${Math.max(8, (cheapest!.price / o.price) * 100)}%`, background: isBest ? "#16a34a" : "#94a3b8" }} /></div></td>
                       <td className="px-4 py-3 text-slate-400">{o.originalPrice ? <s>{eur(o.originalPrice)}</s> : "–"}</td>
                       <td className="px-4 py-3">{o.discountPct > 0 ? <span className="chip bg-rose-100 text-rose-700">-{o.discountPct}%{o.promoEndsAt ? ` · edhe ${daysLeft(o.promoEndsAt)} ditë` : ""}</span> : "–"}</td>
                       <td className="px-4 py-3"><FreshnessBadge offer={o} /></td>
