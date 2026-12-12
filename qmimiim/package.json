@@ -1,0 +1,34 @@
+{
+  "name": "qmimiim",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "osm:fetch": "node --experimental-strip-types scripts/fetch-osm.ts",
+    "osm:sql": "node --experimental-strip-types scripts/osm-to-sql.ts",
+    "seed:gen": "node --experimental-strip-types scripts/gen-seed.ts",
+    "test": "node --experimental-strip-types --test src/lib/basket.test.ts src/lib/import.test.ts"
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.50.0",
+    "leaflet": "^1.9.4",
+    "next": "^16.5.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "read-excel-file": "^9.3.26",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.6.0"
+  }
+}
